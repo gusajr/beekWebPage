@@ -379,7 +379,8 @@
 
     AOS.init({
       duration: 1200,
-      once: true,
+      once: false,
+      mirror: true,
     })
 
     var Sticky = new hcSticky('.sticky-info', {

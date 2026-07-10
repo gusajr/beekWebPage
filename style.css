@@ -30,26 +30,26 @@ body {
   --custom-easing: cubic-bezier(.17, .67, .83, .67);
 
   /* bootstrap */
-  --bs-body-font-family: "Jost", serif;
+  --bs-body-font-family: "Jost", sans-serif;
   --bs-body-font-size: 1rem;
   --bs-body-font-weight: 400;
   --bs-body-line-height: 1.7;
-  --bs-body-color: #8f8f8f;
-  --bs-body-color-rgb: 143, 143, 143;
+  --bs-body-color: #555555;
+  --bs-body-color-rgb: 85, 85, 85;
 
-  --bs-primary: #000000;
-  --bs-primary-dark: #5b878a;
+  --bs-primary: #111111;
+  --bs-primary-dark: #8A7057;
   --bs-secondary: #6c757d;
-  --bs-black: #111;
-  --bs-light: #F1F1F0;
+  --bs-black: #111111;
+  --bs-light: #FAF9F6;
   --bs-dark: #212529;
   --bs-gray: #9aa1a7;
   --bs-gray-dark: #51565b;
 
-  --bs-primary-rgb: 0, 0, 0;
+  --bs-primary-rgb: 17, 17, 17;
   --bs-secondary-rgb: 108, 117, 125;
   --bs-black-rgb: 17, 17, 17;
-  --bs-light-rgb: 241, 241, 240;
+  --bs-light-rgb: 250, 249, 246;
   --bs-dark-rgb: 33, 37, 41;
 
   --bs-link-color: var(--bs-dark);
@@ -1423,4 +1423,497 @@ a.btn-link.text-light:after {
   .floating-image img {
     max-width: 640px;
   }
+}
+
+/* ==========================================
+   BÉEK INSTAGRAM GALLERY & LIGHTBOX CUSTOM CSS
+   ========================================== */
+.instagram-section {
+  background-color: var(--bs-light);
+  padding: 80px 0;
+}
+
+.instagram-section h2 {
+  font-family: var(--heading-font);
+  font-size: 2.8rem;
+  letter-spacing: -1px;
+}
+
+.instagram-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-top: 40px;
+}
+
+@media (max-width: 991px) {
+  .instagram-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 575px) {
+  .instagram-grid {
+    grid-template-columns: repeat(1, 1fr);
+  }
+}
+
+.instagram-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  aspect-ratio: 1 / 1;
+  background-color: #000;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.instagram-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.instagram-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease, filter 0.5s ease;
+}
+
+.instagram-card:hover img {
+  transform: scale(1.05);
+  filter: brightness(0.6) blur(2px);
+}
+
+.instagram-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  background: rgba(0, 0, 0, 0.4);
+  transition: opacity 0.3s ease;
+  z-index: 2;
+}
+
+.instagram-card:hover .instagram-overlay {
+  opacity: 1;
+}
+
+.instagram-stats {
+  display: flex;
+  gap: 24px;
+  color: #fff;
+  font-family: var(--bs-body-font-family);
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.instagram-stats span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.instagram-icon-badge {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: rgba(255, 255, 255, 0.85);
+  padding: 6px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #111;
+  z-index: 10;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: background 0.3s, color 0.3s;
+}
+
+.instagram-card:hover .instagram-icon-badge {
+  background: var(--bs-primary-dark);
+  color: #fff;
+}
+
+/* Modal Custom Styles */
+.beek-insta-modal .modal-content {
+  border-radius: 12px;
+  border: none;
+  overflow: hidden;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+}
+
+.beek-insta-modal .modal-header {
+  border-bottom: 1px solid #eee;
+  padding: 15px 25px;
+}
+
+.beek-insta-modal .modal-body {
+  padding: 0;
+}
+
+.insta-modal-img-container {
+  background-color: #f7f7f7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+}
+
+.insta-modal-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  aspect-ratio: 1 / 1;
+}
+
+.insta-modal-details {
+  padding: 30px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.insta-author-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #f0f0f0;
+  padding-bottom: 15px;
+  margin-bottom: 15px;
+}
+
+.insta-author-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.insta-author-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2px solid var(--bs-primary-dark);
+  object-fit: cover;
+}
+
+.insta-post-caption {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #444;
+  margin-bottom: 20px;
+  max-height: 120px;
+  overflow-y: auto;
+}
+
+.insta-shoppable-box {
+  background-color: #FAF9F6;
+  border: 1px solid #EAE6DF;
+  border-radius: 8px;
+  padding: 15px;
+  margin-bottom: 20px;
+}
+
+.insta-shoppable-title {
+  font-family: var(--heading-font);
+  font-size: 1.2rem;
+  color: #333;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.insta-shoppable-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.insta-shoppable-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px dashed #E5E0D8;
+  font-size: 0.9rem;
+}
+
+.insta-shoppable-item:last-child {
+  border-bottom: none;
+}
+
+.insta-shoppable-item-name {
+  font-weight: 500;
+  color: #111;
+}
+
+.insta-shoppable-item-price {
+  color: var(--bs-primary-dark);
+  font-weight: 600;
+}
+
+.btn-insta-inquiry {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px;
+  border-radius: 6px;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  transition: all 0.3s;
+}
+
+/* Custom classes for shopping quote cart badge */
+.badge.bg-primary {
+  background-color: var(--bs-primary-dark) !important;
+}
+
+/* Backdrop blur for fixed header navbar */
+.navbar.fixed-top {
+  backdrop-filter: blur(10px);
+  background-color: rgba(255, 255, 255, 0.9) !important;
+}
+
+/* Add custom animations/transitions for cotization list items */
+.list-group-item {
+  transition: background-color 0.2s ease;
+}
+.list-group-item:hover {
+  background-color: #fafaf9;
+}
+
+/* ==========================================
+   PREMIUM & FORMAL DESIGN ENHANCEMENTS (BÉEK)
+   ========================================== */
+
+/* 1. Header & Navigation Refinements */
+.navbar {
+  border-bottom: 1px solid rgba(138, 112, 87, 0.08) !important;
+  box-shadow: 0 4px 20px rgba(138, 112, 87, 0.02) !important;
+}
+
+.navbar .nav-link {
+  font-size: 0.78rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+  color: #3e3e3e !important;
+  padding: 0.5rem 0.8rem !important;
+  transition: color 0.3s ease, transform 0.2s ease;
+}
+
+.navbar .nav-link:hover, 
+.navbar .nav-link.active {
+  color: var(--bs-primary-dark) !important;
+}
+
+/* 2. Editorial Typography Spacing */
+.tracking-wider {
+  letter-spacing: 0.25em !important;
+  font-size: 0.75rem !important;
+  font-weight: 600 !important;
+  color: var(--bs-primary-dark) !important;
+  text-transform: uppercase !important;
+  display: inline-block;
+  margin-bottom: 10px;
+}
+
+h2, .h2, h3, .h3 {
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+}
+
+/* 3. Sleek Architect-Studio Buttons */
+.btn-dark, .btn-outline-dark, .btn-primary {
+  border-radius: 2px !important;
+  font-size: 0.75rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+  padding: 14px 30px !important;
+  transition: all 0.35s cubic-bezier(0.165, 0.84, 0.44, 1) !important;
+}
+
+.btn-dark {
+  background-color: #1a1a1a !important;
+  border-color: #1a1a1a !important;
+  color: #ffffff !important;
+}
+
+.btn-dark:hover {
+  background-color: var(--bs-primary-dark) !important;
+  border-color: var(--bs-primary-dark) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(138, 112, 87, 0.18) !important;
+}
+
+.btn-outline-dark {
+  border-width: 1px !important;
+  border-color: #2b2b2b !important;
+  color: #2b2b2b !important;
+  background-color: transparent !important;
+}
+
+.btn-outline-dark:hover {
+  background-color: #1a1a1a !important;
+  border-color: #1a1a1a !important;
+  color: #ffffff !important;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05) !important;
+}
+
+/* 4. Elegant Product Showcase Cards */
+.product-item {
+  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+  border: 1px solid rgba(138, 112, 87, 0.06);
+  padding: 20px;
+  background-color: #ffffff;
+  border-radius: 4px;
+}
+
+.product-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(138, 112, 87, 0.06);
+  border-color: rgba(138, 112, 87, 0.25);
+}
+
+.product-item .image-holder {
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+/* 5. Process Step Hover Animation */
+#features .col-md-3 > div {
+  transition: all 0.35s cubic-bezier(0.165, 0.84, 0.44, 1);
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+#features .col-md-3 > div:hover {
+  transform: translateY(-3px);
+  background-color: rgba(138, 112, 87, 0.02);
+}
+
+/* 6. Refined Hover Effects for Interactive Links */
+a[href^="mailto:"], 
+a[href^="tel:"] {
+  position: relative;
+  text-decoration: none !important;
+}
+
+a[href^="mailto::"]::after, 
+a[href^="tel:"]::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  transform: scaleX(0);
+  height: 1px;
+  bottom: -2px;
+  left: 0;
+  background-color: currentColor;
+  transform-origin: bottom right;
+  transition: transform 0.25s ease-out;
+}
+
+a[href^="mailto:"]:hover::after, 
+a[href^="tel:"]:hover::after {
+  transform: scaleX(1);
+  transform-origin: bottom left;
+}
+
+/* 7. Subtle Billboard Slide Enhancements */
+.slideshow .swiper-slide::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(250, 249, 246, 0.08); /* Minimal soft alabaster light tint overlay */
+  pointer-events: none;
+  z-index: 1;
+}
+
+.slideshow .banner-content {
+  z-index: 2;
+}
+
+/* 8. Editorial Glassmorphism Header */
+.navbar.fixed-top {
+  backdrop-filter: blur(15px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(15px) saturate(160%) !important;
+  background-color: rgba(250, 249, 246, 0.85) !important;
+}
+
+/* 9. Luxury Display Serif Override */
+.display-xl {
+  font-family: "Imbue", serif !important;
+  font-weight: 200 !important;
+  font-size: 8rem !important;
+  letter-spacing: -0.01em !important;
+  line-height: 0.95 !important;
+  text-transform: uppercase;
+}
+
+@media (max-width: 991px) {
+  .display-xl {
+    font-size: 5rem !important;
+  }
+}
+
+/* 10. Minimalist Linear Swiper Bullets */
+.swiper-pagination-bullet {
+  width: 24px !important;
+  height: 3px !important;
+  border-radius: 0px !important;
+  background-color: var(--bs-primary-dark) !important;
+  opacity: 0.25 !important;
+  transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1) !important;
+}
+
+.swiper-pagination-bullet-active {
+  width: 48px !important;
+  opacity: 1 !important;
+}
+
+/* 11. Refined Gallery Hover Effects (Instagram Feed) */
+.instagram-card {
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.instagram-card img {
+  transition: transform 0.8s cubic-bezier(0.165, 0.84, 0.44, 1), filter 0.8s cubic-bezier(0.165, 0.84, 0.44, 1) !important;
+}
+
+.instagram-card:hover img {
+  transform: scale(1.05) !important;
+  filter: brightness(0.65) blur(1px) !important;
+}
+
+/* 12. Category Slider Card Hover Zoom */
+.category-item {
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.category-item img {
+  transition: transform 0.8s cubic-bezier(0.165, 0.84, 0.44, 1) !important;
+}
+
+.category-item:hover img {
+  transform: scale(1.06) !important;
 }
